@@ -1,0 +1,3 @@
+# Unit tests for verify/checks.py. These run against captured JSON fixtures
+# with no lab and no Docker, which is what the CI "unit" job needs.
+pytest>=8.0

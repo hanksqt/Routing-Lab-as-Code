@@ -1,0 +1,22 @@
+# containerlab runtime artifacts (lab directory, certs, config backups)
+clab-*/
+.clab/
+*.log
+
+# generated reports — keep the directory, ignore the contents
+reports/*
+!reports/.gitkeep
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
