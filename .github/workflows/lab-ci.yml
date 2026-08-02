@@ -1,0 +1,118 @@
+name: lab-ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  schedule:
+    # Weekday mornings, to catch upstream image drift rather than our own changes.
+    - cron: "0 7 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Fast guard on the checking logic itself. No Docker, no lab: checks.py is
+  # pure functions over parsed JSON, so it runs against captured fixtures.
+  unit:
+    name: unit (checks.py against fixtures)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest tests/ -v
+
+  # The real thing: stand the topology up, prove it converged, break it three
+  # ways, prove it healed. This is only possible because FRR is unlicensed and
+  # about 150 MB a node.
+  lab:
+    name: lab (deploy, verify, fail over, destroy)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install containerlab
+        run: bash -c "$(curl -sL https://get.containerlab.dev)"
+
+      - name: Show versions
+        run: |
+          containerlab version
+          docker --version
+
+      - name: Deploy topology
+        run: sudo containerlab deploy -t routing-lab.clab.yml
+
+      - name: Verify convergence
+        run: |
+          mkdir -p reports
+          python verify/verify.py --wait 120 --report reports/converged.md
+
+      - name: Scenario 1 - link failure, iBGP survives
+        run: python scenarios/fail_link.py
+
+      - name: Scenario 2 - route reflector redundancy
+        run: python scenarios/fail_node.py
+
+      - name: Scenario 3 - eBGP preference and failover
+        run: python scenarios/ebgp_failover.py
+
+      - name: Final verification
+        run: python verify/verify.py --wait 120 --report reports/final.json
+
+      # Runs even when something above failed, so a red build still explains
+      # what the network looked like at the end.
+      - name: Publish report to job summary
+        if: always()
+        run: |
+          {
+            echo "## Routing lab CI"
+            echo
+            if [ -f reports/converged.md ]; then
+              cat reports/converged.md
+            else
+              echo "No report produced — the lab did not reach the verification step."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Collect diagnostics on failure
+        if: failure()
+        run: |
+          echo "### containerlab inspect"
+          sudo containerlab inspect -t routing-lab.clab.yml || true
+          for n in rr1 rr2 edge1 edge2 ext1 ext2; do
+            echo "### $n running-config"
+            docker exec "clab-routing-lab-$n" vtysh -c 'show running-config' 2>&1 || true
+            echo "### $n bgp summary"
+            docker exec "clab-routing-lab-$n" vtysh -c 'show ip bgp summary' 2>&1 || true
+            echo "### $n ospf neighbors"
+            docker exec "clab-routing-lab-$n" vtysh -c 'show ip ospf neighbor' 2>&1 || true
+          done
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-reports
+          path: reports/
+          if-no-files-found: ignore
+
+      - name: Destroy topology
+        if: always()
+        run: sudo containerlab destroy -t routing-lab.clab.yml --cleanup
