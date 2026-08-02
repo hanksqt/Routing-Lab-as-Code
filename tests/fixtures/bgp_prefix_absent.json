@@ -1,0 +1,11 @@
+{
+  "prefix": "100.64.1.0/24",
+  "version": 2,
+  "advertisedTo": {
+    "172.16.2.2": {
+      "hostname": "ext2"
+    }
+  },
+  "pathCount": 0,
+  "paths": []
+}

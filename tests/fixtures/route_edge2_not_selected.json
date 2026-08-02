@@ -1,0 +1,88 @@
+{
+  "100.64.1.0/24": [
+    {
+      "prefix": "100.64.1.0/24",
+      "prefixLen": 24,
+      "protocol": "bgp",
+      "vrfId": 0,
+      "vrfName": "default",
+      "selected": false,
+      "destSelected": false,
+      "distance": 200,
+      "metric": 0,
+      "installed": true,
+      "table": 254,
+      "internalStatus": 16,
+      "internalFlags": 13,
+      "internalNextHopNum": 6,
+      "internalNextHopActiveNum": 6,
+      "nexthopGroupId": 33,
+      "installedNexthopGroupId": 33,
+      "receivedNexthopGroupId": 33,
+      "uptime": "00:01:20",
+      "nexthops": [
+        {
+          "flags": 5,
+          "ip": "10.0.0.11",
+          "afi": "ipv4",
+          "active": true,
+          "recursive": true,
+          "weight": 1
+        },
+        {
+          "flags": 3,
+          "fib": true,
+          "ip": "10.1.2.1",
+          "afi": "ipv4",
+          "interfaceIndex": 127,
+          "interfaceName": "eth1",
+          "resolver": true,
+          "active": true,
+          "weight": 1
+        },
+        {
+          "flags": 3,
+          "fib": true,
+          "ip": "10.1.4.1",
+          "afi": "ipv4",
+          "interfaceIndex": 122,
+          "interfaceName": "eth2",
+          "resolver": true,
+          "active": true,
+          "weight": 1
+        },
+        {
+          "flags": 21,
+          "duplicate": true,
+          "ip": "10.0.0.11",
+          "afi": "ipv4",
+          "active": true,
+          "recursive": true,
+          "weight": 1
+        },
+        {
+          "flags": 17,
+          "duplicate": true,
+          "ip": "10.1.2.1",
+          "afi": "ipv4",
+          "interfaceIndex": 127,
+          "interfaceName": "eth1",
+          "resolver": true,
+          "active": true,
+          "weight": 1
+        },
+        {
+          "flags": 17,
+          "duplicate": true,
+          "ip": "10.1.4.1",
+          "afi": "ipv4",
+          "interfaceIndex": 122,
+          "interfaceName": "eth2",
+          "resolver": true,
+          "active": true,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

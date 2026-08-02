@@ -1,0 +1,55 @@
+{
+  "neighbors": {
+    "10.0.0.2": [
+      {
+        "nbrState": "Full/-",
+        "nbrPriority": 1,
+        "converged": "Full",
+        "role": "DROther",
+        "upTimeInMsec": 86232,
+        "routerDeadIntervalTimerDueMsec": 39386,
+        "upTime": "1m26s",
+        "deadTime": "39.386s",
+        "ifaceAddress": "10.1.0.2",
+        "ifaceName": "eth1:10.1.0.1",
+        "linkStateRetransmissionListCounter": 0,
+        "linkStateRequestListCounter": 0,
+        "databaseSummaryListCounter": 0
+      }
+    ],
+    "10.0.0.11": [
+      {
+        "nbrState": "Init/-",
+        "nbrPriority": 1,
+        "converged": "Init",
+        "role": "DROther",
+        "upTimeInMsec": 91232,
+        "routerDeadIntervalTimerDueMsec": 38766,
+        "upTime": "1m31s",
+        "deadTime": "38.766s",
+        "ifaceAddress": "10.1.1.2",
+        "ifaceName": "eth2:10.1.1.1",
+        "linkStateRetransmissionListCounter": 0,
+        "linkStateRequestListCounter": 0,
+        "databaseSummaryListCounter": 0
+      }
+    ],
+    "10.0.0.12": [
+      {
+        "nbrState": "Full/-",
+        "nbrPriority": 1,
+        "converged": "Full",
+        "role": "DROther",
+        "upTimeInMsec": 86232,
+        "routerDeadIntervalTimerDueMsec": 38880,
+        "upTime": "1m26s",
+        "deadTime": "38.880s",
+        "ifaceAddress": "10.1.2.2",
+        "ifaceName": "eth3:10.1.2.1",
+        "linkStateRetransmissionListCounter": 0,
+        "linkStateRequestListCounter": 0,
+        "databaseSummaryListCounter": 0
+      }
+    ]
+  }
+}

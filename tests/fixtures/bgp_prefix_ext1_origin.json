@@ -1,0 +1,48 @@
+{
+    "prefix": "100.64.1.0/24",
+    "version": 1,
+    "advertisedTo": {
+        "172.16.1.1": {
+            "hostname": "edge1"
+        }
+    },
+    "pathCount": 1,
+    "paths": [
+        {
+            "aspath": {
+                "string": "Local",
+                "segments": [],
+                "length": 0
+            },
+            "origin": "IGP",
+            "metric": 0,
+            "weight": 32768,
+            "valid": true,
+            "version": 1,
+            "sourced": true,
+            "local": true,
+            "bestpath": {
+                "overall": true,
+                "selectionReason": "First path received"
+            },
+            "lastUpdate": {
+                "epoch": 1785712848,
+                "string": "Sun Aug  2 23:20:48 2026"
+            },
+            "nexthops": [
+                {
+                    "ip": "0.0.0.0",
+                    "hostname": "ext1",
+                    "afi": "ipv4",
+                    "metric": 0,
+                    "accessible": true,
+                    "used": true
+                }
+            ],
+            "peer": {
+                "peerId": "0.0.0.0",
+                "routerId": "10.0.0.101"
+            }
+        }
+    ]
+}
