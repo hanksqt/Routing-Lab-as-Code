@@ -36,7 +36,7 @@ jobs:
 
   # The real thing: stand the topology up, prove it converged, break it three
   # ways, prove it healed. This is only possible because FRR is unlicensed and
-  # about 150 MB a node.
+  # about 290 MB a node.
   lab:
     name: lab (deploy, verify, fail over, destroy)
     runs-on: ubuntu-latest

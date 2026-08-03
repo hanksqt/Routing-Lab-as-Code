@@ -46,7 +46,7 @@ addressing is in [docs/addressing.md](docs/addressing.md).
 I use Arista cEOS in my Config Compliance Auditor, so this was a real decision, not a
 default.
 
-FRR images are about 150 MB and need no license, which means a free GitHub runner can deploy
+FRR images are about 290 MB and need no license, which means a free GitHub runner can deploy
 the lab, verify it, and destroy it. cEOS can't do that. It's licensed, gated behind an
 Arista account, and roughly 2 GB per node. The self-verifying pipeline is the whole reason
 this repo exists, and only FRR makes it possible. Nobody has to sign up for anything to
