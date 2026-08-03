@@ -36,16 +36,16 @@ rr2; edge2 via 10.1.2.0/30 to rr1 and 10.1.4.0/30 to rr2.
 
 ## Roles
 
-**rr1, rr2 — route reflectors.** Both are in AS 65000. They peer with each other as plain
+**rr1, rr2, the route reflectors.** Both are in AS 65000. They peer with each other as plain
 iBGP (neither is a client of the other) and reflect between the clients. Having two means
 each client learns every prefix twice, once per cluster, so losing one reflector does not
 black-hole anything.
 
-**edge1, edge2 — RR clients.** Each connects to both reflectors and holds one eBGP session
+**edge1, edge2, the RR clients.** Each connects to both reflectors and holds one eBGP session
 to an external AS. Each applies `next-hop-self` toward both reflectors, without which
 eBGP-learned routes would be reflected carrying a next hop that the IGP cannot resolve.
 
-**ext1, ext2 — external ASes.** Separate autonomous systems standing in for a customer and
+**ext1, ext2, the external ASes.** Separate autonomous systems standing in for a customer and
 a peer. Each originates its own test prefix, and both originate the contested
 `100.64.99.0/24`.
 
@@ -74,5 +74,5 @@ reroute in about a tenth of a second and the BGP sessions on top never notice.
   reflectors sit in the forwarding path.
 - `ext1 → ext2` forwards end to end, transiting edge1, a reflector, and edge2.
 
-`verify/verify.py` asserts all of this — 36 checks in total. Full addressing is in
+`verify/verify.py` asserts all of this, 36 checks in total. Full addressing is in
 [addressing.md](addressing.md).

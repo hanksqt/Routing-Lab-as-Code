@@ -20,8 +20,8 @@ any single link.
 | ext1  | 10.0.0.101 | External AS 65001         |
 | ext2  | 10.0.0.102 | External AS 65002         |
 
-ext1 and ext2 additionally carry a real address inside the prefix they advertise —
-`100.64.1.1/24` and `100.64.2.1/24` — so the advertised range is reachable. See the README
+ext1 and ext2 additionally carry a real address inside the prefix they advertise
+(`100.64.1.1/24` and `100.64.2.1/24`), so the advertised range is reachable. See the README
 for why this is a real address rather than a blackhole static.
 
 ## Internal links (OSPF area 0, point-to-point)
@@ -44,7 +44,8 @@ on what are already two-router segments.
 | edge1 ↔ ext1   | 172.16.1.0/30 | edge1 eth3 = .1   | ext1 eth1 = .2  |
 | edge2 ↔ ext2   | 172.16.2.0/30 | edge2 eth3 = .1   | ext2 eth1 = .2  |
 
-`eth3` on both edges is deliberately **not** in OSPF — it faces another autonomous system.
+`eth3` on both edges is deliberately **not** in OSPF, since it faces another autonomous
+system.
 
 ## Advertised prefixes
 
@@ -69,7 +70,7 @@ Runtime container names follow containerlab's convention: `clab-routing-lab-<nod
 
 | Type | Session | Notes |
 |---|---|---|
-| iBGP | rr1 ↔ rr2 | Plain iBGP — each is **not** a client of the other |
+| iBGP | rr1 ↔ rr2 | Plain iBGP, each is **not** a client of the other |
 | iBGP | rr1 ↔ edge1, edge2 | Reflector to client |
 | iBGP | rr2 ↔ edge1, edge2 | Reflector to client |
 | eBGP | edge1 ↔ ext1 | AS 65000 ↔ 65001 |
